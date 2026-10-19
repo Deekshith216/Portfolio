@@ -1,4 +1,4 @@
-// Contact form submission — isolated from the UI so the backend can be swapped easily.
+// Contact form submission, isolated from the UI so the backend can be swapped easily.
 // Currently wired to Web3Forms (https://web3forms.com). Set VITE_WEB3FORM in .env to
 // your own access key, or replace `submitContactForm` with a different provider/endpoint.
 
@@ -12,7 +12,7 @@ export async function submitContactForm(payload: ContactPayload): Promise<{ ok: 
   const accessKey = import.meta.env.VITE_WEB3FORM
 
   if (!accessKey) {
-    return { ok: false, error: 'Contact form is not configured yet — set VITE_WEB3FORM in .env.' }
+    return { ok: false, error: 'Contact form is not configured yet. Set VITE_WEB3FORM in .env.' }
   }
 
   try {
@@ -31,6 +31,6 @@ export async function submitContactForm(payload: ContactPayload): Promise<{ ok: 
     return { ok: false, error: result.message || 'Submission failed.' }
   } catch (err) {
     console.error('Contact form submission error:', err)
-    return { ok: false, error: 'Network error — please try again or email directly.' }
+    return { ok: false, error: 'Network error. Please try again or email directly.' }
   }
 }

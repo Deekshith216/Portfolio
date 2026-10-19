@@ -52,7 +52,7 @@ export default function Contact() {
     setSending(false)
 
     if (result.ok) {
-      setStatus({ tone: 'success', message: 'Thanks — your message is on its way.' })
+      setStatus({ tone: 'success', message: 'Thanks, your message is on its way.' })
       setForm({ name: '', email: '', message: '' })
     } else {
       setStatus({ tone: 'error', message: result.error ?? 'Something went wrong.' })

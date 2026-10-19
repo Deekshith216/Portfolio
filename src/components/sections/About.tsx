@@ -19,7 +19,7 @@ export default function About() {
             solutions, LLM-based applications, APIs, and cloud-hosted services.
           </p>
           <p>
-            Day to day, that means hands-on work with Docker, Supabase, AWS SES, and DigitalOcean — building
+            Day to day, that means hands-on work with Docker, Supabase, AWS SES, and DigitalOcean, building
             automation pipelines, wiring up system integrations, and handling deployment and validation for
             AI-driven platforms.
           </p>

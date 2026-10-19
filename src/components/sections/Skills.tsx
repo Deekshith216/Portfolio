@@ -34,7 +34,7 @@ export default function Skills() {
         eyebrow="Skills"
         title="Tools I use to"
         accent="ship real systems."
-        description="No percentages — just the stack I actually build with, day to day."
+        description="No percentages, just the stack I actually build with, day to day."
       />
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
