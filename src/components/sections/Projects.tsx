@@ -1,102 +1,82 @@
-import { motion } from 'framer-motion'
-import { ArrowUpRight, Github, Sparkles, Cpu, Workflow } from 'lucide-react'
-import { useCardEffects } from '../../hooks/useCardEffects.ts'
+import { useReveal, revealClass } from '../../hooks/useReveal.ts'
 import SectionHeading from '../ui/SectionHeading.tsx'
-import Magnetic from '../ui/Magnetic.tsx'
 import { projects, type Project } from '../../data/projects.ts'
 
-const CATEGORY_ICONS = [Sparkles, Cpu, Workflow]
+function spanFor(index: number) {
+  if (index === 0) return 7
+  if (index === 1) return 5
+  return 12
+}
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const { ref, reveal, onMouseMove, onMouseLeave, rotateX, rotateY } = useCardEffects<HTMLElement>({
-    delay: (index % 2) * 0.08,
-    tilt: true,
-  })
-  const Icon = CATEGORY_ICONS[index % CATEGORY_ICONS.length]
+  const [ref, inView] = useReveal<HTMLElement>()
+  const span = spanFor(index)
 
   return (
-    <motion.article
+    <article
       ref={ref}
-      {...reveal}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-      style={{ rotateX, rotateY, transformPerspective: 900 }}
-      className="spotlight spotlight-border group relative overflow-hidden rounded-2xl border border-border bg-surface/60 p-7 backdrop-blur-sm transition-colors hover:border-accent/50 md:p-8"
+      className={`card pc ${revealClass(inView)}`}
+      style={{ gridColumn: `span ${span}`, minHeight: span === 12 ? 0 : undefined }}
     >
-      <div className="flex items-center gap-2">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface-2/70 text-accent-2 transition-transform duration-300 group-hover:scale-110 group-hover:text-accent">
-          <Icon size={15} />
-        </span>
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent-2">{project.category}</span>
-      </div>
-      <h3 className="mt-3 text-2xl font-bold text-ink">{project.title}</h3>
-      <p className="mt-3 leading-relaxed text-ink-muted">{project.description}</p>
+      <span className="pn" aria-hidden="true">
+        {String(index + 1).padStart(2, '0')}
+      </span>
+      <span className="pk">{project.category}</span>
+      <h3 className="pt" style={span === 12 ? { maxWidth: '16em' } : undefined}>
+        {project.title}
+      </h3>
+      <p className="pd" style={span === 12 ? { maxWidth: '40em' } : undefined}>
+        {project.description}
+      </p>
 
       {project.features.length > 0 && (
-        <ul className="mt-5 grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2">
+        <ul className="flist">
           {project.features.map((f) => (
-            <li key={f} className="flex gap-2 text-sm text-ink-muted">
-              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-              {f}
-            </li>
+            <li key={f}>{f}</li>
           ))}
         </ul>
       )}
 
-      <div className="mt-6 flex flex-wrap gap-2">
-        {project.tech.map((t) => (
-          <span
-            key={t}
-            className="rounded-md border border-border bg-surface-2/70 px-2.5 py-1 font-mono text-xs text-ink-muted transition-colors hover:border-accent/50 hover:text-ink"
-          >
-            {t}
-          </span>
-        ))}
-      </div>
-
-      {(project.viewUrl || project.githubUrl) && (
-        <div className="mt-7 flex flex-wrap gap-3">
-          {project.viewUrl && (
-            <Magnetic strength={0.3}>
-              <a
-                href={project.viewUrl}
-                target="_blank"
-                rel="noopener"
-                className="shine inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
-              >
-                View Project
-                <ArrowUpRight size={15} />
+      <div className="pf2">
+        <div className="tags">
+          {project.tech.map((t) => (
+            <span key={t} className="tag">
+              {t}
+            </span>
+          ))}
+        </div>
+        {(project.viewUrl || project.githubUrl) && (
+          <div className="plinks">
+            {project.viewUrl && (
+              <a className="btn btn-pri btn-sm" href={project.viewUrl} target="_blank" rel="noopener">
+                View project
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
               </a>
-            </Magnetic>
-          )}
-          {project.githubUrl && (
-            <Magnetic strength={0.3}>
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener"
-                className="shine inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent"
-              >
-                <Github size={15} />
+            )}
+            {project.githubUrl && (
+              <a className="btn btn-ghost btn-sm" href={project.githubUrl} target="_blank" rel="noopener">
                 GitHub
               </a>
-            </Magnetic>
-          )}
-        </div>
-      )}
-    </motion.article>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
   )
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative z-10 mx-auto max-w-6xl px-6 py-24 md:px-8">
-      <SectionHeading eyebrow="Projects" title="Things I've" accent="actually built." />
-
-      <div className="mt-10 grid gap-6 [perspective:1500px] lg:grid-cols-2">
-        {projects.map((project, i) => (
-          <ProjectCard key={project.title} project={project} index={i} />
-        ))}
+    <section id="projects" className="sec" style={{ paddingTop: 0 }}>
+      <div className="wrap">
+        <SectionHeading eyebrow="Projects" title="Things I've actually built." />
+        <div className="pg">
+          {projects.map((project, i) => (
+            <ProjectCard key={project.title} project={project} index={i} />
+          ))}
+        </div>
       </div>
     </section>
   )
