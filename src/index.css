@@ -344,18 +344,16 @@ body {
   animation: up 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(var(--i) * 0.08s + 0.15s);
 }
-@keyframes rv {
-  from {
-    opacity: 0;
-    transform: translateY(46px);
-  }
-}
 .rv {
   opacity: 0;
   transform: translateY(46px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .rv.inview {
-  animation: rv 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  opacity: 1;
+  transform: none;
 }
 
 /* hero */
