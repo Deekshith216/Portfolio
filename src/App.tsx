@@ -1,6 +1,9 @@
 import BackgroundFX from './components/layout/BackgroundFX.tsx'
 import Nav from './components/layout/Nav.tsx'
 import Footer from './components/layout/Footer.tsx'
+import ScrollProgress from './components/ui/ScrollProgress.tsx'
+import BackToTop from './components/ui/BackToTop.tsx'
+import TechMarquee from './components/ui/TechMarquee.tsx'
 import Hero from './components/sections/Hero.tsx'
 import About from './components/sections/About.tsx'
 import Skills from './components/sections/Skills.tsx'
@@ -14,10 +17,12 @@ import Contact from './components/sections/Contact.tsx'
 export default function App() {
   return (
     <>
+      <ScrollProgress />
       <BackgroundFX />
       <Nav />
       <main className="relative">
         <Hero />
+        <TechMarquee />
         <About />
         <Highlights />
         <Experience />
@@ -28,6 +33,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </>
   )
 }

@@ -34,13 +34,15 @@ export default function About() {
           {...portrait.reveal}
           className="order-first mx-auto w-48 md:order-none md:mx-0 md:w-full"
         >
-          <div className="overflow-hidden rounded-2xl border border-border bg-surface/60 p-2 backdrop-blur-sm">
-            <img
-              src={`${import.meta.env.BASE_URL}profile.png`}
-              alt={`Portrait of ${personal.name}`}
-              className="aspect-[4/5] w-full rounded-xl object-cover"
-              loading="lazy"
-            />
+          <div className="group overflow-hidden rounded-2xl border border-border bg-surface/60 p-2 backdrop-blur-sm transition-colors hover:border-accent/50">
+            <div className="overflow-hidden rounded-xl">
+              <img
+                src={`${import.meta.env.BASE_URL}profile.png`}
+                alt={`Portrait of ${personal.name}`}
+                className="aspect-[4/5] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
           </div>
           <p className="mt-3 text-center font-mono text-xs text-ink-dim md:text-left">{personal.location}</p>
         </motion.div>

@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from 'react'
-import { motion } from 'framer-motion'
-import { Github, Linkedin, Mail, Send } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-react'
 import { useScrollReveal } from '../../hooks/useScrollReveal.ts'
 import { personal } from '../../data/personal.ts'
 import { submitContactForm } from '../../lib/contact.ts'
 import SectionHeading from '../ui/SectionHeading.tsx'
+import Magnetic from '../ui/Magnetic.tsx'
 
 interface FormState {
   name: string
@@ -30,6 +31,9 @@ function validate(form: FormState): FormErrors {
   return errors
 }
 
+const fieldClass =
+  'w-full rounded-lg border border-border bg-surface/60 px-4 py-3 text-ink outline-none transition-all duration-200 focus:border-accent focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-accent)_22%,transparent)]'
+
 export default function Contact() {
   const { ref, reveal } = useScrollReveal<HTMLFormElement>()
   const [form, setForm] = useState<FormState>({ name: '', email: '', message: '' })
@@ -39,6 +43,7 @@ export default function Contact() {
     message: '',
   })
   const [sending, setSending] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -59,6 +64,16 @@ export default function Contact() {
     }
   }
 
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(personal.email)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
+    } catch {
+      // Clipboard API unavailable; the mailto link still works as a fallback.
+    }
+  }
+
   return (
     <section id="contact" className="relative z-10 mx-auto max-w-5xl px-6 py-24 md:px-8">
       <SectionHeading
@@ -71,13 +86,31 @@ export default function Contact() {
 
       <div className="mt-12 grid gap-10 md:grid-cols-[0.8fr_1fr]">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="flex flex-col gap-3">
-          <a
-            href={`mailto:${personal.email}`}
-            className="flex items-center gap-3 rounded-lg border border-border bg-surface/60 px-4 py-3.5 text-sm text-ink transition-colors hover:border-accent"
-          >
-            <Mail size={17} className="text-accent" />
-            {personal.email}
-          </a>
+          <div className="group flex items-center gap-2 rounded-lg border border-border bg-surface/60 pr-2 text-sm text-ink transition-colors hover:border-accent">
+            <a href={`mailto:${personal.email}`} className="flex flex-1 items-center gap-3 px-4 py-3.5">
+              <Mail size={17} className="text-accent" />
+              {personal.email}
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-surface-2 hover:text-accent"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={copied ? 'check' : 'copy'}
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.6 }}
+                  transition={{ duration: 0.15 }}
+                  className="flex"
+                >
+                  {copied ? <Check size={14} className="text-accent-2" /> : <Copy size={14} />}
+                </motion.span>
+              </AnimatePresence>
+            </button>
+          </div>
           <a
             href={personal.github}
             target="_blank"
@@ -107,7 +140,7 @@ export default function Contact() {
               id="name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full rounded-lg border border-border bg-surface/60 px-4 py-3 text-ink outline-none transition-colors focus:border-accent"
+              className={fieldClass}
               placeholder="Jane Doe"
             />
             {errors.name && <p className="mt-1 text-xs text-red-400">{errors.name}</p>}
@@ -122,7 +155,7 @@ export default function Contact() {
               type="email"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full rounded-lg border border-border bg-surface/60 px-4 py-3 text-ink outline-none transition-colors focus:border-accent"
+              className={fieldClass}
               placeholder="you@company.com"
             />
             {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email}</p>}
@@ -137,26 +170,46 @@ export default function Contact() {
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
               rows={4}
-              className="w-full resize-y rounded-lg border border-border bg-surface/60 px-4 py-3 text-ink outline-none transition-colors focus:border-accent"
+              className={`${fieldClass} resize-y`}
               placeholder="Tell me a little about your project or idea…"
             />
             {errors.message && <p className="mt-1 text-xs text-red-400">{errors.message}</p>}
           </div>
 
-          <button
-            type="submit"
-            disabled={sending}
-            className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
-          >
-            {sending ? 'Sending…' : 'Send Message'}
-            <Send size={15} />
-          </button>
+          <Magnetic strength={0.2} className="mt-2 w-full">
+            <button
+              type="submit"
+              disabled={sending}
+              className="shine inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:shadow-[0_0_30px_-4px_var(--color-accent)] disabled:opacity-60"
+            >
+              {sending ? (
+                <motion.span
+                  className="flex h-4 w-4 rounded-full border-2 border-white/30 border-t-white"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 0.7, repeat: Infinity, ease: 'linear' }}
+                />
+              ) : (
+                <Send size={15} />
+              )}
+              {sending ? 'Sending…' : 'Send Message'}
+            </button>
+          </Magnetic>
 
-          {status.message && (
-            <p role="status" aria-live="polite" className={`text-sm ${status.tone === 'error' ? 'text-red-400' : 'text-accent-2'}`}>
-              {status.message}
-            </p>
-          )}
+          <AnimatePresence mode="wait">
+            {status.message && (
+              <motion.p
+                key={status.message}
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                role="status"
+                aria-live="polite"
+                className={`text-sm ${status.tone === 'error' ? 'text-red-400' : 'text-accent-2'}`}
+              >
+                {status.message}
+              </motion.p>
+            )}
+          </AnimatePresence>
         </motion.form>
       </div>
     </section>
