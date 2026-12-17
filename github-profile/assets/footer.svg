@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="160" viewBox="0 0 1000 160" role="img" aria-label="Build useful things. Automate what can be automated. Keep learning.">
+<title>Build useful things. Automate what can be automated. Keep learning.</title>
+<style>
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.25}}
+.w1{animation:wave 9s linear infinite}.w2{animation:wave 6s linear infinite}@keyframes wave{to{transform:translateX(-500px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<clipPath id="c"><rect width="1000" height="160" rx="20"/></clipPath>
+<g clip-path="url(#c)"><rect width="1000" height="160" fill="#0C0D0B"/>
+<path class="w1" d="M0 125q125 -30 250 0t250 0q125 -30 250 0t250 0q125 -30 250 0t250 0q125 -30 250 0t250 0q125 -30 250 0t250 0q125 -30 250 0t250 0q125 -30 250 0t250 0q125 -30 250 0t250 0V160H0Z" fill="#C8F63C" opacity=".2"/>
+<path class="w2" d="M0 138q125 -24 250 0t250 0q125 -24 250 0t250 0q125 -24 250 0t250 0q125 -24 250 0t250 0q125 -24 250 0t250 0q125 -24 250 0t250 0q125 -24 250 0t250 0q125 -24 250 0t250 0V160H0Z" fill="#FF8F5E" opacity=".3"/></g>
+<text x="500" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#EEF0E6" text-anchor="middle">Build useful things. Automate what can be automated.</text>
+<text x="500" y="98" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#C8F63C" text-anchor="middle">Keep learning.</text>
+
+</svg>

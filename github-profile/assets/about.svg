@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390" role="img" aria-label="About me: role: Software Engineer @ MicroDegree. focus: Generative AI, LLM apps, AI agents, automation. builds: Python automation and backend systems. works with: APIs, databases, browser &amp; workflow automation. runs on: AWS, DigitalOcean, Docker, Linux. enjoys: Debugging production, building reliable AI. open to: AI Engineering, Backend, Automation Systems">
+<title>About me: role: Software Engineer @ MicroDegree. focus: Generative AI, LLM apps, AI agents, automation. builds: Python automation and backend systems. works with: APIs, databases, browser &amp; workflow automation. runs on: AWS, DigitalOcean, Docker, Linux. enjoys: Debugging production, building reliable AI. open to: AI Engineering, Backend, Automation Systems</title>
+<style>
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.25}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+
+<rect x="1" y="1" width="998" height="388" rx="20" fill="#141612" stroke="#2B3311" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="388" rx="20" fill="none" stroke="#C8F63C" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="12 88">
+  <animate attributeName="stroke-dashoffset" from="100" to="0" dur="8s" repeatCount="indefinite"/>
+</rect>
+<circle cx="40" cy="34" r="7" fill="#FF8F5E"/><circle cx="64" cy="34" r="7" fill="#F5C542"/><circle cx="88" cy="34" r="7" fill="#C8F63C"/>
+<text x="120" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" font-weight="400" fill="#A8AD9E" >~/about-me</text>
+<path d="M2 62H998" stroke="#2B3311" stroke-width="2"/>
+<g class="rise" style="animation-delay:0.20s"><text x="44" y="108" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#C8F63C" >role</text><text x="220" y="108" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#EEF0E6" >Software Engineer @ MicroDegree</text></g><g class="rise" style="animation-delay:0.38s"><text x="44" y="148" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#C8F63C" >focus</text><text x="220" y="148" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#EEF0E6" >Generative AI, LLM apps, AI agents, automation</text></g><g class="rise" style="animation-delay:0.56s"><text x="44" y="188" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#C8F63C" >builds</text><text x="220" y="188" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#EEF0E6" >Python automation and backend systems</text></g><g class="rise" style="animation-delay:0.74s"><text x="44" y="228" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#C8F63C" >works with</text><text x="220" y="228" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#EEF0E6" >APIs, databases, browser &amp; workflow automation</text></g><g class="rise" style="animation-delay:0.92s"><text x="44" y="268" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#C8F63C" >runs on</text><text x="220" y="268" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#EEF0E6" >AWS, DigitalOcean, Docker, Linux</text></g><g class="rise" style="animation-delay:1.10s"><text x="44" y="308" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#C8F63C" >enjoys</text><text x="220" y="308" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#EEF0E6" >Debugging production, building reliable AI</text></g><g class="rise" style="animation-delay:1.28s"><text x="44" y="348" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#C8F63C" >open to</text><text x="220" y="348" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="400" fill="#EEF0E6" >AI Engineering, Backend, Automation Systems</text></g>
+<rect class="pulse" x="44" y="362" width="11" height="3" fill="#C8F63C"/>
+
+</svg>
